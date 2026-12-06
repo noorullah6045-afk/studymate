@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyMate | Learn Smarter</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fb;color:#20283b;font-family:Arial,sans-serif}
+header{background:#172554;color:white;padding:28px 20px}
+header h1{margin:0;font-size:30px}
+header p{color:#cbd5e1}
+main{max-width:750px;margin:25px auto;padding:0 16px}
+.card{background:white;padding:22px;border-radius:16px;margin-bottom:18px;box-shadow:0 4px 15px #17255410}
+h2{margin-top:0}
+input{width:100%;padding:13px;border:1px solid #d5dbea;border-radius:9px;margin:7px 0 12px;font-size:16px}
+button{background:#3156d3;color:white;border:0;padding:12px 18px;border-radius:9px;font-size:15px;cursor:pointer}
+button:hover{background:#203fa8}
+.secondary{background:#e8edff;color:#2443a8}
+#wordList{padding-left:20px;line-height:2}
+#question{font-size:21px;font-weight:bold}
+#feedback{margin-top:12px;font-weight:bold}
+footer{text-align:center;color:#788196;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>StudyMate 📚</h1>
+<p>Learn smarter. Grow every day.</p>
+</header>
+
+<main>
+<section class="card">
+<h2>Welcome to StudyMate!</h2>
+<p>Your personal space for learning English and improving your skills.</p>
+</section>
+
+<section class="card">
+<h2>Vocabulary Trainer</h2>
+<p>Add English words and their meanings.</p>
+<input id="word" placeholder="Enter an English word">
+<input id="meaning" placeholder="Enter its meaning">
+<button onclick="addWord()">Save Word</button>
+<ul id="wordList"></ul>
+</section>
+
+<section class="card">
+<h2>Vocabulary Quiz</h2>
+<p id="question">Press the button to start learning.</p>
+<input id="answer" placeholder="Type the meaning">
+<button onclick="checkAnswer()">Check Answer</button>
+<button class="secondary" onclick="newQuestion()">Next Question</button>
+<p id="feedback"></p>
+<p id="score">Score: 0</p>
+</section>
+</main>
+
+<footer>
+<p>StudyMate © 2026 | Built for learners everywhere.</p>
+</footer>
+
+<script>
+let words = [
+{word:"Wonderful",meaning:"Very good or excellent"},
+{word:"Improve",meaning:"To become better"},
+{word:"Knowledge",meaning:"Information and understanding"},
+{word:"Opportunity",meaning:"A chance to do something"}
+];
+
+let current = null;
+let score = 0;
+let answered = false;
+
+function renderWords(){
+document.getElementById("wordList").innerHTML =
+words.map(w=>`<li><strong>${escapeHTML(w.word)}</strong> — ${escapeHTML(w.meaning)}</li>`).join("");
+}
+
+function escapeHTML(s){
+return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function addWord(){
+let word=document.getElementById("word").value.trim();
+let meaning=document.getElementById("meaning").value.trim();
+if(!word||!meaning){alert("Please enter both fields.");return;}
+words.push({word,meaning});
+renderWords();
+document.getElementById("word").value="";
+document.getElementById("meaning").value="";
+}
+
+function newQuestion(){
+if(!words.length)return;
+current=words[Math.floor(Math.random()*words.length)];
+answered=false;
+document.getElementById("question").textContent="What does '"+current.word+"' mean?";
+document.getElementById("answer").value="";
+document.getElementById("feedback").textContent="";
+}
+
+function checkAnswer(){
+if(!current||answered)return;
+let answer=document.getElementById("answer").value.trim().toLowerCase();
+if(!answer){alert("Enter an answer first.");return;}
+answered=true;
+if(answer===current.meaning.toLowerCase()){
+score++;
+document.getElementById("feedback").textContent="Correct! Great work!";
+}else{
+document.getElementById("feedback").textContent="Not quite. Answer: "+current.meaning;
+}
+document.getElementById("score").textContent="Score: "+score;
+}
+
+renderWords();
+newQuestion();
+</script>
+</body>
+</html>
